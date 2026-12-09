@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avenza - growing smarter with every step</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.hd{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.card{box-sizing:border-box;flex:1 1 230px;background:#FFFFFF;border-radius:28px;padding:20px 20px 28px;box-shadow:0 12px 40px rgba(37,39,68,0.08)}
+.tile{background:#F1EFFF;border-radius:20px;margin-bottom:20px;overflow:hidden}
+.card p{margin:8px 0 16px;color:#4A4C6E;line-height:1.55}
+
+.hd{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;margin:0}
+.fl{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+.fl select{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:2px solid #D9D5FF;border-radius:14px;padding:12px 14px;font:16px Inter,sans-serif;color:#252744;background:#fff}
+#dash{display:none;background:#F7F6FF;min-height:900px}
+.dh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sub{color:#4A4C6E;margin:6px 0 12px;line-height:1.5}
+.grid{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.dc{flex:1 1 340px;background:#fff;border-radius:28px;padding:24px;box-shadow:0 12px 40px rgba(37,39,68,.08);box-sizing:border-box}
+.dc.wide{flex:1 1 100%}
+.dc h3.hd{font-size:22px;margin-bottom:12px}
+.dc ul{margin:6px 0;padding-left:20px;line-height:1.6}
+.pb{background:#E9E7FF;border-radius:999px;height:14px;overflow:hidden}
+#pbar{background:#7772D8;height:14px;border-radius:999px;width:0;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tagl{display:inline-block;background:#E9E7FF;color:#252744;border-radius:999px;padding:8px 14px;margin:4px 6px 0 0;font-weight:600;font-size:14px}
+.tagl:hover{background:#B9B4F5}
+.lk{color:#5A55C0;font-weight:600;font-size:14px;text-decoration:underline;white-space:nowrap}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+.rw label{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.rw input{width:20px;height:20px;margin-top:2px;accent-color:#252744;flex:none}
+.danger{background:#FDE7E7!important;color:#8A1C1C!important}
+.dc .lv{margin-top:14px}.dc .lv>b{display:block;margin-bottom:4px}
+#ov{position:fixed;inset:0;background:rgba(37,39,68,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#ov.on{display:flex}
+#panel{background:#fff;width:100%;max-width:720px;height:min(90vh,800px);border-radius:28px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(37,39,68,.35)}
+.ph{background:#252744;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ph button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;min-width:44px;height:44px;font-size:14px;font-weight:600;cursor:pointer;padding:0 14px}
+#close{font-size:22px}
+#mode{font-size:12px;background:#B9B4F5;color:#252744;border-radius:999px;padding:4px 10px;font-weight:700}
+#msgs{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:#F7F6FF}
+.msg{max-width:90%;padding:12px 16px;border-radius:18px;line-height:1.55;font-size:16px;color:#252744}
+.msg.bot{background:#fff;box-shadow:0 4px 14px rgba(37,39,68,.07);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:#252744;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg ul{margin:8px 0 0;padding-left:20px}
+.lv{margin-top:10px}.lv b{display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.opts button,.act,#quick button{background:#E9E7FF;color:#252744;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer}
+.opts button:hover,.act:hover,#quick button:hover{background:#B9B4F5}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dh .acts{margin:0}
+.tag{display:inline-block;background:#E9E7FF;border-radius:999px;padding:6px 12px;margin:4px 6px 0 0;font-weight:600;font-size:14px}
+#quick{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 0;white-space:nowrap}
+#quick button{flex:none;font-size:14px;padding:8px 14px;min-height:40px}
+#bar{display:flex;gap:8px;padding:12px 14px;align-items:flex-end}
+#bar #attach{background:#E9E7FF;border:0;border-radius:999px;min-height:48px;padding:0 16px;font-weight:600;cursor:pointer;color:#252744}
+#inp{flex:1;border:2px solid #D9D5FF;border-radius:18px;padding:12px 14px;font:16px Inter,sans-serif;resize:none;max-height:140px;color:#252744}
+#send{background:#252744;color:#fff;border:0;border-radius:999px;padding:0 22px;min-height:48px;font-weight:700;cursor:pointer}
+.resume{background:#fff;border:1px solid #D9D5FF;border-radius:12px;padding:16px;font-size:14px;line-height:1.5;color:#252744}
+.resume h3{margin:0;font-size:20px}
+.resume h4{margin:12px 0 4px;border-bottom:1px solid #252744;font-size:14px}
+.resume p{margin:2px 0}
+#toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#252744;color:#fff;padding:12px 22px;border-radius:999px;display:none;z-index:90}
+#printArea{display:none}
+@media(max-width:640px){#ov{padding:0}#panel{height:100%;max-width:none;border-radius:0}}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{display:block;position:absolute;left:0;top:0;width:100%;padding:24px}}
+.pri{background:#252744;color:#fff;border:0;border-radius:999px;padding:14px 28px;min-height:48px;font:700 16px 'Plus Jakarta Sans',sans-serif;cursor:pointer;width:100%}
+
+</style>
+</head>
+<body>
+
+<div style="background:#FFFFFF;color:#252744;font-family:'Inter',sans-serif;box-sizing:border-box;overflow:hidden">
+
+<div class="wrap" style="padding-top:24px;padding-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><radialGradient id="lg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#B9B4F5"/><stop offset="1" stop-color="#7772D8"/></radialGradient></defs><circle cx="17" cy="17" r="16" fill="url(#lg)"/></svg><span class="hd" style="font-size:24px">Avenza</span></div>
+<div id="navLinks" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;font-weight:500"><a href="#home">Home</a><a href="#about">About</a><a href="#login" style="border:2px solid #252744;border-radius:999px;padding:10px 26px;font-weight:600">Login</a></div>
+</div>
+
+<div id="landing"><div id="home" class="wrap" style="padding-top:56px;padding-bottom:104px;display:flex;gap:48px;flex-wrap:wrap;align-items:center">
+<div style="flex:1 1 440px">
+<span style="display:inline-block;background:#E9E7FF;color:#252744;padding:8px 18px;border-radius:999px;font-weight:600;font-size:15px;margin-bottom:20px">Avenza - growing smarter with every step</span><br><h1 class="hd" style="font-size:72px;line-height:1.04;letter-spacing:-1.5px">Your Future Has No Limits.</h1>
+<p style="font-size:22px;line-height:1.5;margin:24px 0 40px;color:#4A4C6E;max-width:460px">AI-powered career guidance for students.</p>
+<a href="#start" style="display:inline-block;background:#252744;color:#FFFFFF;padding:18px 36px;border-radius:999px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:18px;box-shadow:0 14px 30px rgba(119,114,216,0.35)">Start Your Journey</a>
+</div>
+
+<div style="flex:1 1 440px;position:relative;max-width:540px">
+<svg viewBox="0 0 520 480" style="width:100%;height:auto;display:block" role="img" aria-label="3D student with an AI career assistant robot">
+<defs>
+<radialGradient id="hA" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#F4F3FF"/><stop offset="1" stop-color="#D9D5FF"/></radialGradient>
+<linearGradient id="hB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A4F94"/><stop offset="1" stop-color="#252744"/></linearGradient>
+<radialGradient id="hC" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFE2C9"/><stop offset="1" stop-color="#F0B48F"/></radialGradient>
+<linearGradient id="hD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCD8FF"/></linearGradient>
+<radialGradient id="hE" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#C9C5FA"/><stop offset="1" stop-color="#7772D8"/></radialGradient>
+<linearGradient id="hF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A95EA"/><stop offset="1" stop-color="#6A65CC"/></linearGradient>
+</defs>
+<circle cx="260" cy="240" r="215" fill="url(#hA)"/>
+<ellipse cx="260" cy="440" rx="190" ry="20" fill="#252744" opacity="0.12"/>
+<circle cx="70" cy="110" r="22" fill="url(#hE)"/><circle cx="470" cy="360" r="16" fill="url(#hE)"/><circle cx="440" cy="70" r="12" fill="url(#hE)"/>
+<rect x="104" y="268" width="62" height="120" rx="28" fill="url(#hF)"/>
+<path d="M130 440c-10-86 20-158 90-158s100 72 90 158z" fill="url(#hB)"/>
+<path d="M160 300c20-16 62-16 82 0" fill="none" stroke="#6A6FB5" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+<circle cx="220" cy="214" r="62" fill="url(#hC)"/>
+<path d="M156 206c4-52 56-70 100-46 28 14 34 34 28 56-22-34-76-44-128-10z" fill="#252744"/>
+<ellipse cx="200" cy="224" rx="6" ry="8" fill="#252744"/><ellipse cx="244" cy="224" rx="6" ry="8" fill="#252744"/>
+<ellipse cx="186" cy="244" rx="10" ry="6" fill="#F59E8C" opacity="0.5"/><ellipse cx="258" cy="244" rx="10" ry="6" fill="#F59E8C" opacity="0.5"/>
+<path d="M208 248c8 8 20 8 28 0" fill="none" stroke="#252744" stroke-width="4" stroke-linecap="round"/>
+<rect x="288" y="296" width="130" height="94" rx="14" transform="rotate(-8 353 343)" fill="url(#hD)"/>
+<rect x="302" y="308" width="102" height="66" rx="8" transform="rotate(-8 353 343)" fill="#252744"/>
+<rect x="314" y="322" width="46" height="8" rx="4" transform="rotate(-8 353 343)" fill="#B9B4F5"/>
+<rect x="314" y="338" width="70" height="8" rx="4" transform="rotate(-8 353 343)" fill="#7772D8"/>
+<line x1="378" y1="60" x2="378" y2="84" stroke="#7772D8" stroke-width="6" stroke-linecap="round"/>
+<circle cx="378" cy="56" r="12" fill="url(#hE)"/>
+<rect x="326" y="84" width="104" height="92" rx="30" fill="url(#hD)"/>
+<rect x="340" y="98" width="76" height="52" rx="20" fill="#252744"/>
+<circle cx="365" cy="124" r="8" fill="#B9B4F5"/><circle cx="391" cy="124" r="8" fill="#B9B4F5"/>
+<ellipse cx="354" cy="104" rx="14" ry="5" fill="#FFFFFF" opacity="0.7"/>
+<rect x="344" y="168" width="68" height="62" rx="24" fill="url(#hD)"/>
+<circle cx="378" cy="200" r="10" fill="url(#hE)"/>
+</svg>
+<div style="position:absolute;right:0;top:0;background:#FFFFFF;border-radius:18px 18px 4px 18px;padding:12px 16px;box-shadow:0 12px 30px rgba(37,39,68,0.14);font-weight:600;font-size:15px;max-width:190px">Let's build your career roadmap!</div>
+</div>
+</div>
+
+<div id="cards" class="wrap" style="padding-bottom:104px">
+<h2 class="hd" style="font-size:44px;margin-bottom:12px;text-align:center">Everything you need to get ahead</h2>
+<p style="margin:0 auto 56px;font-size:19px;color:#4A4C6E;text-align:center;max-width:560px;line-height:1.55">Four simple tools that take you from "what should I do?" to a clear plan.</p>
+<div style="display:flex;gap:24px;flex-wrap:wrap">
+
+<div class="card"><div class="tile"><svg viewBox="0 0 200 160" style="width:100%;height:auto;display:block" role="img" aria-label="Signpost illustration"><defs><linearGradient id="c1a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A4F94"/><stop offset="1" stop-color="#252744"/></linearGradient><linearGradient id="c1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A95EA"/><stop offset="1" stop-color="#6A65CC"/></linearGradient><linearGradient id="c1c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCD8FF"/></linearGradient></defs><ellipse cx="100" cy="140" rx="56" ry="9" fill="#252744" opacity="0.12"/><rect x="94" y="34" width="12" height="104" rx="6" fill="url(#c1a)"/><path d="M52 44h72l14 14-14 14H52a8 8 0 0 1-8-8V52a8 8 0 0 1 8-8z" fill="url(#c1b)"/><path d="M148 80H76l-14 14 14 14h72a8 8 0 0 0 8-8V88a8 8 0 0 0-8-8z" fill="url(#c1c)"/><circle cx="100" cy="30" r="9" fill="#B9B4F5"/></svg></div><h3 class="hd" style="font-size:22px">Career Guidance</h3><p>Answer a few questions and get roles that match your branch and interests.</p><a href="#guidance" style="font-weight:700;color:#252744">Explore</a></div>
+
+<div class="card"><div class="tile"><svg viewBox="0 0 200 160" style="width:100%;height:auto;display:block" role="img" aria-label="Steps with a flag illustration"><defs><linearGradient id="c2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCD8FF"/></linearGradient><linearGradient id="c2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A95EA"/><stop offset="1" stop-color="#6A65CC"/></linearGradient><linearGradient id="c2c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4F94"/><stop offset="1" stop-color="#252744"/></linearGradient></defs><ellipse cx="100" cy="142" rx="72" ry="9" fill="#252744" opacity="0.12"/><rect x="30" y="100" width="48" height="40" rx="10" fill="url(#c2a)"/><rect x="76" y="76" width="48" height="64" rx="10" fill="url(#c2b)"/><rect x="122" y="48" width="48" height="92" rx="10" fill="url(#c2c)"/><rect x="144" y="16" width="5" height="34" rx="2.5" fill="#252744"/><path d="M149 18l22 8-22 8z" fill="#B9B4F5"/></svg></div><h3 class="hd" style="font-size:22px">Skill Roadmap</h3><p>See which technical and soft skills to learn, level by level, with free resources.</p><a href="#roadmap" style="font-weight:700;color:#252744">Explore</a></div>
+
+<div class="card"><div class="tile"><svg viewBox="0 0 200 160" style="width:100%;height:auto;display:block" role="img" aria-label="Resume with magnifier illustration"><defs><linearGradient id="c3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E0FF"/></linearGradient><radialGradient id="c3b" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#C9C5FA"/><stop offset="1" stop-color="#7772D8"/></radialGradient></defs><ellipse cx="100" cy="144" rx="56" ry="8" fill="#252744" opacity="0.12"/><rect x="52" y="20" width="92" height="120" rx="14" fill="url(#c3a)"/><circle cx="76" cy="46" r="10" fill="url(#c3b)"/><rect x="92" y="40" width="40" height="7" rx="3.5" fill="#B9B4F5"/><rect x="66" y="68" width="66" height="7" rx="3.5" fill="#DCD8FF"/><rect x="66" y="84" width="54" height="7" rx="3.5" fill="#DCD8FF"/><rect x="66" y="100" width="62" height="7" rx="3.5" fill="#DCD8FF"/><circle cx="136" cy="102" r="22" fill="#FFFFFF" fill-opacity="0.55" stroke="#252744" stroke-width="7"/><line x1="152" y1="118" x2="168" y2="134" stroke="#252744" stroke-width="9" stroke-linecap="round"/><path d="M126 102l7 7 12-14" fill="none" stroke="#7772D8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 class="hd" style="font-size:22px">Resume Analyzer</h3><p>Check your resume for gaps and keywords, or build a new one step by step.</p><a href="#resume" style="font-weight:700;color:#252744">Explore</a></div>
+
+<div class="card"><div class="tile"><svg viewBox="0 0 200 160" style="width:100%;height:auto;display:block" role="img" aria-label="Briefcase illustration"><defs><linearGradient id="c4a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A4F94"/><stop offset="1" stop-color="#252744"/></linearGradient><linearGradient id="c4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A95EA"/><stop offset="1" stop-color="#6A65CC"/></linearGradient></defs><ellipse cx="100" cy="142" rx="64" ry="9" fill="#252744" opacity="0.12"/><path d="M78 56V44a10 10 0 0 1 10-10h24a10 10 0 0 1 10 10v12" fill="none" stroke="#252744" stroke-width="9" stroke-linecap="round"/><rect x="40" y="52" width="120" height="82" rx="18" fill="url(#c4a)"/><rect x="40" y="86" width="120" height="8" fill="#6A6FB5" opacity="0.5"/><rect x="88" y="78" width="24" height="24" rx="8" fill="url(#c4b)"/><ellipse cx="66" cy="66" rx="16" ry="5" fill="#FFFFFF" opacity="0.25"/></svg></div><h3 class="hd" style="font-size:22px">Internship Prep</h3><p>Get ready for applications and interviews with a simple, guided plan.</p><a href="#internship" style="font-weight:700;color:#252744">Explore</a></div>
+
+</div>
+</div>
+
+<div id="about" class="wrap" style="padding-bottom:96px">
+<div style="background:#252744;border-radius:36px;padding:64px 40px;text-align:center;box-shadow:0 20px 50px rgba(37,39,68,0.2)">
+<h2 class="hd" style="font-size:44px;color:#FFFFFF;margin-bottom:12px">Ready to find your path?</h2>
+<p style="margin:0 0 32px;font-size:19px;color:#E9E7FF">Your first roadmap takes about a minute.</p>
+<a href="#start" style="display:inline-block;background:#B9B4F5;color:#252744;padding:16px 34px;border-radius:999px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:18px">Start Your Journey</a>
+</div>
+</div>
+
+</div><div id="dash"></div>
+<div class="wrap" style="padding-top:8px;padding-bottom:48px;text-align:center;font-weight:700;font-size:18px;color:#252744">Avenza - growing smarter with every step</div>
+<div id="ov" role="dialog" aria-label="Avenza assistant"><div id="panel">
+<div class="ph"><div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px">Avenza Assistant</span><span id="mode">Basic mode</span></div><div style="display:flex;gap:8px"><button id="keyBtn" title="Turn on AI mode">AI key</button><button id="close" aria-label="Close">&times;</button></div></div>
+<div id="msgs"></div>
+<div id="quick"><button>Plan my career</button><button>Check my resume</button><button>Create a resume</button><button>Interview practice</button><button>Free resources</button></div>
+<div id="bar"><button id="attach" title="Upload resume">Upload</button><textarea id="inp" rows="1" placeholder="Type your message..."></textarea><button id="send">Send</button></div>
+<input type="file" id="file" accept=".pdf,.docx,.txt,.md" hidden>
+</div></div>
+<div id="toast"></div>
+<div id="printArea"></div>
+</div>
+<script>
+const L={
+fcc:["freeCodeCamp","https://www.freecodecamp.org/learn"],cs50:["CS50 by Harvard","https://cs50.harvard.edu/x/"],odin:["The Odin Project","https://www.theodinproject.com/"],
+neet:["NeetCode","https://neetcode.io/"],leet:["LeetCode","https://leetcode.com/problemset/"],kag:["Kaggle Learn","https://www.kaggle.com/learn"],
+ng:["Machine Learning by Andrew Ng","https://www.coursera.org/specializations/machine-learning-introduction"],sq:["StatQuest","https://www.youtube.com/@statquest"],
+nptel:["NPTEL","https://nptel.ac.in/courses"],swayam:["SWAYAM","https://swayam.gov.in/"],cour:["Coursera (audit for free)","https://www.coursera.org/"],
+ard:["Arduino Docs","https://docs.arduino.cc/"],kicad:["KiCad Docs","https://docs.kicad.org/"],le:["Learn Engineering","https://www.youtube.com/@LearnEngineering"],
+adsk:["Autodesk Education","https://www.autodesk.com/education/home"],zv:["Zerodha Varsity","https://zerodha.com/varsity/"],
+gdg:["Google Digital Garage","https://learndigital.withgoogle.com/digitalgarage"],hub:["HubSpot Academy","https://academy.hubspot.com/"],
+gpm:["Google Project Management","https://www.coursera.org/professional-certificates/google-project-management"],
+gux:["Google UX Design","https://www.coursera.org/professional-certificates/google-ux-design"],fig:["Figma Learn","https://help.figma.com/hc/en-us"],
+beh:["Behance","https://www.behance.net/"],dri:["Dribbble","https://dribbble.com/"],sch:["Google Scholar","https://scholar.google.com/"],
+prs:["PRS India","https://prsindia.org/"],ncbi:["NCBI Learn","https://www.ncbi.nlm.nih.gov/home/learn/"],
+gni:["Google News Initiative Training","https://newsinitiative.withgoogle.com/training/"],med:["Medium","https://medium.com/"],
+hbr:["Harvard Business Review","https://hbr.org/"],lil:["LinkedIn Learning","https://www.linkedin.com/learning/"]};
+const mk=(r,b,i,a,res,p,k)=>({roles:r.split("|"),b:b.split("|"),i:i.split("|"),a:a.split("|"),res:res.split(","),proj:p.split("|"),kw:k.split("|")});
+const D={
+Engineering:{
+"Software & Web":mk("Full-Stack Developer|Software Engineer|Backend Developer","HTML, CSS and JavaScript|Git and GitHub|One language well (Python or Java)","React or a similar framework|SQL and MongoDB|Data structures and algorithms","System design basics|APIs and cloud deployment|Testing and clean code","fcc,cs50,odin,neet,leet","Portfolio website|Task manager with login|Expense tracker app","JavaScript|React|Git|SQL|API|Python"),
+"Data & AI":mk("Data Analyst|Machine Learning Engineer|Data Scientist","Excel and basic statistics|Python with Pandas|SQL","Power BI or Tableau|Machine learning with scikit-learn|Kaggle datasets","Deep learning (PyTorch)|Model deployment|NLP or computer vision projects","kag,ng,sq,fcc,nptel","Sales dashboard|House price predictor|Text classifier","Python|SQL|Pandas|Machine Learning|Power BI|Excel"),
+"Electronics & Embedded":mk("Embedded Engineer|IoT Developer|VLSI Design Engineer","C programming|Digital electronics|Arduino basics","Microcontrollers (STM32, ESP32)|Sensors and protocols|Python or MATLAB","RTOS basics|PCB design (KiCad)|Verilog or VHDL","nptel,ard,kicad,cour,swayam","Smart home with ESP32|Line follower robot|Weather station","C|Arduino|Microcontroller|IoT|Embedded|Verilog"),
+"Core (Mechanical/Civil)":mk("Design Engineer|Site or Project Engineer|Quality Engineer","Engineering drawing|AutoCAD|Core subject fundamentals","SolidWorks or Revit|Excel for project work|Industry standards basics","Simulation (ANSYS)|Project management basics|Lean or Six Sigma basics","nptel,le,adsk,cour,swayam","3D model of a mechanism or structure|Cost estimate for a small building|Process improvement case study","AutoCAD|SolidWorks|Revit|ANSYS|Excel|Project Management")},
+Commerce:{
+"Finance & Accounting":mk("Financial Analyst|Accountant|Investment Banking Analyst","Accounting basics and Tally|Advanced Excel|Financial statements","Financial modelling|GST and taxation basics|Power BI","Valuation|CA, CFA or CMA path|Risk analysis","zv,nptel,cour,swayam,lil","Financial model of a listed company|Budget tracker in Excel|Stock analysis report","Excel|Tally|Financial Modelling|GST|Accounting|Valuation"),
+"Marketing":mk("Digital Marketer|Content Strategist|Brand Executive","Social media basics|Canva|Clear copywriting","SEO|Google Ads and Meta Ads|Google Analytics","Marketing automation|Campaign strategy|Data-driven reporting","gdg,hub,cour,med,lil","Social media campaign for a local shop|SEO audit of a website|Email newsletter","SEO|Google Analytics|Social Media|Canva|Content|Campaign"),
+"Business & Management":mk("Business Analyst|Operations Executive|Management Trainee","Excel|Business communication|Basic market research","SQL basics|Power BI|Project management basics","Strategy frameworks|Process improvement|Stakeholder management","cour,nptel,gpm,hbr,lil","Startup case study|Process map of a business|Market research report","Excel|Power BI|SQL|Project Management|Analysis|Communication")},
+Science:{
+"Research & Lab":mk("Research Associate|Lab Scientist|PhD Aspirant","Core subject fundamentals|Lab techniques and safety|Scientific writing","Data analysis with Excel or Python|Research methods|Reading journal papers","Publishing a paper|Specialised instruments|Fellowship applications","nptel,swayam,sch,cour,med","Mini research project|Literature review|Lab experiment report","Research|Lab|Data Analysis|Python|Report|Methodology"),
+"Data & Analytics":mk("Data Analyst|Statistician|Business Intelligence Analyst","Statistics|Excel|Python basics","SQL|Power BI or Tableau|Data cleaning","Machine learning basics|A/B testing|Storytelling with data","kag,fcc,cour,sq,nptel","Survey data analysis|Public dataset dashboard|Trend report","Python|SQL|Excel|Statistics|Power BI|Tableau"),
+"Healthcare & Biotech":mk("Clinical Research Associate|Biotech Analyst|Quality Control Analyst","Core biology or chemistry fundamentals|Lab safety|Basic bioinformatics","Clinical trial basics|GLP and GCP guidelines|Data handling with Excel","Regulatory affairs|Bioinformatics tools|Specialised lab techniques","cour,nptel,ncbi,swayam,sch","Clinical trial case study|Bioinformatics mini project|Quality report","Clinical|GLP|GCP|Lab|Excel|Research")},
+Arts:{
+"Design & Creative":mk("UI/UX Designer|Graphic Designer|Motion Designer","Design principles|Canva|Colour and typography","Figma|Photoshop and Illustrator|User research","Design systems|Prototyping and testing|Motion design","fig,gux,beh,dri,cour","Redesign of a popular app|Brand identity for a small business|Portfolio website","Figma|Photoshop|Illustrator|UX|Portfolio|Prototype"),
+"Content & Media":mk("Content Writer|Journalist|Video Editor","Clear writing|Basic editing|Social media basics","SEO writing|Video editing (CapCut, Premiere)|Storytelling","Content strategy|Podcast or video production|Personal brand","gni,hub,med,cour,lil","Blog with 10 posts|Short video series|Interview article","Content|SEO|Writing|Editing|Social Media|Storytelling"),
+"Public Policy & Social":mk("Policy Analyst|NGO Programme Executive|Civil Services Aspirant","Current affairs|Research and report writing|Public speaking","Data for policy (Excel basics)|Field work or volunteering|Government schemes knowledge","Policy briefs|Project and grant management|Exam preparation (UPSC or others)","nptel,prs,cour,swayam,sch","Policy brief on a local issue|Volunteer project report|Survey on a social topic","Research|Policy|Report|Volunteer|Communication|Excel")}
+};
+const SOFT=[["Communication","Explain your project in 2 minutes. Present in class or join a club."],["Teamwork","Join group projects or hackathons and take a clear role."],["Time management","Plan weekly goals with a simple planner or calendar."],["Problem solving","Break big problems into small steps and explain your thinking out loud."],["Interview confidence","Do mock interviews with friends and record yourself answering."]];
+const INT=["Update your resume with 2 projects","Create or polish your LinkedIn profile","Build a portfolio (GitHub, Behance or a simple site)","Apply to 5 internships this week","Practise 5 common interview questions","Ask 2 seniors or alumni for referrals"];
+const IQ=["Tell me about yourself.","Why do you want this internship or role?","Describe a project you are proud of.","Tell me about a time you worked in a team and faced a problem.","What are your strengths and weaknesses?","Where do you see yourself in 3 years?"];
+const KW=[[/web|software|developer|coding|programming/,"Engineering","Software & Web"],[/machine learning|\bml\b|\bai\b|data scien|data analy|analytics/,"Engineering","Data & AI"],[/embedded|iot|vlsi|electronics/,"Engineering","Electronics & Embedded"],[/mechanical|civil|core engineer|\bcad\b/,"Engineering","Core (Mechanical/Civil)"],[/financ|account|banking/,"Commerce","Finance & Accounting"],[/marketing|\bseo\b|brand/,"Commerce","Marketing"],[/business|management|\bmba\b|operations/,"Commerce","Business & Management"],[/research|\blab\b|phd/,"Science","Research & Lab"],[/biotech|clinical|health/,"Science","Healthcare & Biotech"],[/design|\bui\b|\bux\b|graphic/,"Arts","Design & Creative"],[/content|writing|journal|video edit/,"Arts","Content & Media"],[/policy|upsc|\bngo\b|civil service/,"Arts","Public Policy & Social"]];
+const IQR={
+"Software & Web":["What is the difference between a list and a dictionary (or an array and an object)?","Explain what happens when you open a website: the request and response cycle.","What is Git and why do teams use branches?","How would you find and fix a bug in your project?"],
+"Data & AI":["What is the difference between supervised and unsupervised learning?","How do you handle missing values in a dataset?","Explain what a SQL JOIN does, with an example.","How would you explain a chart to a non-technical manager?"],
+"Electronics & Embedded":["What is the difference between a microcontroller and a microprocessor?","Explain how I2C or SPI communication works.","What is an interrupt and why is it useful?","How would you debug a circuit that does not work?"],
+"Core (Mechanical/Civil)":["What is the difference between stress and strain?","Which software tools have you used for drawing or design, and for what?","How do you check that a design meets a standard or specification?","How would you plan a small project with limited time and budget?"],
+"Finance & Accounting":["What are the three main financial statements?","What is the difference between profit and cash flow?","How would you check if a company is financially healthy?","Explain one Excel function you use often, like VLOOKUP or pivot tables."],
+"Marketing":["How would you promote a new product on a small budget?","What is SEO and how does it work?","Which metrics would you track for a social media campaign?","Pick a brand you like and explain what it does well."],
+"Business & Management":["How would you analyse why a shop's sales are falling?","How do you prioritise tasks when everything feels urgent?","What is a SWOT analysis? Give a quick example.","Tell me about a time you organised a team activity."],
+"Research & Lab":["Describe an experiment you did and what you learned.","How do you make sure your results are reliable?","How do you read a research paper quickly?","What is the difference between a hypothesis and a conclusion?"],
+"Data & Analytics":["What are mean, median and mode, and when do you use each?","How would you clean a messy dataset?","What is correlation, and why is it not the same as causation?","How would you present findings to someone who does not know statistics?"],
+"Healthcare & Biotech":["What are good laboratory practices and why do they matter?","Explain a lab technique you know well.","Why is documentation important in clinical research?","How would you handle a mistake in an experiment or a record?"],
+"Design & Creative":["Walk me through your design process for one project.","What makes a design easy to use?","How do you handle feedback you disagree with?","How do you choose colours and fonts for a project?"],
+"Content & Media":["How do you decide the topic and angle of an article?","How do you make a boring topic interesting?","How do you check facts before publishing?","How do you edit your own writing?"],
+"Public Policy & Social":["Explain a current public issue and two possible solutions.","How would you research a social problem in your area?","How do you explain a complex policy to ordinary people?","What does good governance mean to you?"]};
+
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))},del(k){localStorage.removeItem(k)}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const users=()=>LS.get("elv_users",{});
+const GK="__guest__";
+function cur(){const u=users();if(!u[GK]){u[GK]={profile:null,progress:{},resume:{}};LS.set("elv_users",u)}return u[GK]}
+function upd(fn){cur();const u=users();fn(u[GK]);LS.set("elv_users",u)}
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)}
+const ytl=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q+" tutorial for beginners");
+const learnLink=q=>'<a class="lk" target="_blank" rel="noopener" href="'+ytl(q)+'">Learn free</a>';
+const resLinks=d=>d.res.map(k=>'<a class="tagl" target="_blank" rel="noopener" href="'+L[k][1]+'">'+L[k][0]+"</a>").join("");
+function planText(p){
+ if(p.goal==="Higher studies")return "Focus on a strong CGPA, one research or mini project, and the entrance exams for your field (GATE, GRE, CAT or others). Email professors about research internships.";
+ const y=p.year;
+ if(y==="1st year"||y==="2nd year")return "Build the basics first, finish 1 or 2 small projects, and join a club or community. Start applying for summer internships by the end of 2nd year.";
+ if(y==="3rd year")return "This is the best time to apply. Finish 2 solid projects, polish your resume and LinkedIn, and apply on Internshala, LinkedIn, Unstop and company career pages.";
+ if(y==="Final year")return "Apply for full-time roles and internships together. Do mock interviews, revise core subjects, and practise aptitude and role-specific questions.";
+ return "Build a job-ready portfolio with 2 or 3 projects, apply on LinkedIn, Naukri and company pages every week, and ask seniors for referrals.";
+}
+const platforms='<a class="tagl" target="_blank" rel="noopener" href="https://internshala.com/">Internshala</a><a class="tagl" target="_blank" rel="noopener" href="https://unstop.com/">Unstop</a><a class="tagl" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/">LinkedIn Jobs</a>';
+function roadmapHTML(d){
+ const lv=(t,a)=>'<div class="lv"><b>'+t+"</b>"+a.map(x=>"<div>- "+x+" "+learnLink(x)+"</div>").join("")+"</div>";
+ return lv("Start here",d.b)+lv("Next",d.i)+lv("Level up",d.a)}
+
+/* views and navigation */
+function go(v){$("landing").style.display=v==="dash"?"none":"";$("dash").style.display=v==="dash"?"block":"none";if(v==="dash")renderDash();window.scrollTo(0,0)}
+function goDash(id){go("dash");setTimeout(()=>{const e=$(id);if(e)e.scrollIntoView({behavior:"smooth"})},60)}
+function renderNav(){$("navLinks").innerHTML='<a href="#" data-go="landing">Home</a><a href="#" data-go="dash">Dashboard</a><a href="#" data-go="about">About</a>'}
+
+/* dashboard */
+const opt=(a,v)=>a.map(x=>'<option'+(x===v?" selected":"")+">"+x+"</option>").join("");
+function profileForm(p){p=p||{};const f=p.field||"Engineering";
+ return '<div class="dc" id="d-form"><h3 class="hd">Tell us about you</h3><p class="sub">This personalises your roadmap, resources and plan.</p>'+
+ '<label class="fl">Field<select id="pf-field">'+opt(Object.keys(D),f)+'</select></label>'+
+ '<label class="fl">Interest<select id="pf-int">'+opt(Object.keys(D[f]),p.interest)+'</select></label>'+
+ '<label class="fl">Year<select id="pf-year">'+opt(["1st year","2nd year","3rd year","Final year","Graduate"],p.year)+'</select></label>'+
+ '<label class="fl">Goal<select id="pf-goal">'+opt(["Get a job","Get an internship","Higher studies"],p.goal)+'</select></label>'+
+ '<button class="pri" data-act="saveProfile">Save profile</button></div>'}
+const row=(u,k,html,extra)=>'<div class="rw"><label><input type="checkbox" data-k="'+k+'"'+(u.progress[k]?" checked":"")+"><span>"+html+"</span></label>"+(extra||"")+"</div>";
+const analysisHTML=r=>{const ul=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+ return "<b>What is working</b>"+(r.good.length?ul(r.good):"<br>Nothing yet. Let's fix that.")+"<b>What to improve</b>"+(r.fix.length?ul(r.fix):"<br>Looks great!")};
+function renderDash(){
+ const u=cur();
+ const p=u.profile;let h='<div class="wrap" style="padding-top:16px;padding-bottom:80px"><div class="dh"><div><h1 class="hd" style="font-size:44px">Your dashboard</h1><p class="sub">'+(p?"Your personalised plan for "+esc(p.interest)+".":"Set up your profile to unlock your plan.")+'</p></div><div class="acts"><button class="act" data-act="chat">Ask AI assistant</button>'+(p?'<button class="act" data-act="editProfile">Edit profile</button>':"")+"</div></div>";
+ if(!p||$("dash").dataset.edit==="1"){$("dash").innerHTML=h+'<div class="grid">'+profileForm(p)+"</div></div>";return}
+ const d=D[p.field][p.interest],ik=["b","i","a"];
+ h+='<div class="grid">';
+ h+='<div class="dc"><h3 class="hd">Your progress</h3><div class="pb"><div id="pbar"></div></div><p class="sub" id="ptxt"></p><div class="chips"><span class="tag">'+esc(p.field)+'</span><span class="tag">'+esc(p.interest)+'</span><span class="tag">'+esc(p.year)+'</span><span class="tag">'+esc(p.goal)+"</span></div></div>";
+ h+='<div class="dc" id="d-profile"><h3 class="hd">Career matches</h3><ul>'+d.roles.map(r=>"<li>"+r+"</li>").join("")+'</ul><p class="sub">Project ideas</p><ul>'+d.proj.map(r=>"<li>"+r+"</li>").join("")+"</ul></div>";
+ h+='<div class="dc wide" id="d-roadmap"><h3 class="hd">Skill roadmap</h3><p class="sub">Tick skills as you learn them. Each has a free tutorial link.</p>'+[["b","Start here"],["i","Next"],["a","Level up"]].map(([k,t])=>'<div class="lv"><b>'+t+"</b>"+d[k].map((x,i)=>row(u,"rm:"+k+i,esc(x),learnLink(x))).join("")+"</div>").join("")+"</div>";
+ h+='<div class="dc"><h3 class="hd">Free learning resources</h3><div class="chips">'+resLinks(d)+'</div><p class="sub">These open the official learning sites.</p></div>';
+ h+='<div class="dc"><h3 class="hd">Soft skills</h3>'+SOFT.map((s,i)=>row(u,"sf:"+i,"<b>"+s[0]+"</b> "+s[1])).join("")+"</div>";
+ h+='<div class="dc wide" id="d-intern"><h3 class="hd">Internship prep</h3><p>'+planText(p)+'</p>'+INT.map((x,i)=>row(u,"in:"+i,x)).join("")+'<div class="chips" style="margin:12px 0">'+platforms+'</div><button class="act" data-act="mock">Start mock interview</button></div>';
+ const r=u.resume||{};
+ h+='<div class="dc wide" id="d-resume"><h3 class="hd">Resume center</h3><div class="acts"><button class="act" data-act="upload">Upload resume (PDF, DOCX, TXT)</button><button class="act" data-act="check">Paste and check</button><button class="act" data-act="build">'+(r.built?"Rebuild resume":"Build a resume")+"</button></div>"+
+  (r.analysis?'<div class="lv"><b>Last check ('+new Date(r.analysis.date).toLocaleDateString()+")</b>"+analysisHTML(r.analysis)+"</div>":'<p class="sub">No resume checked yet.</p>')+
+  (r.built?'<div class="lv"><b>Saved resume</b>'+r.built.html+'<div class="acts"><button class="act" data-act="print">Print or save as PDF</button><button class="act" data-act="copyR">Copy text</button></div></div>':"")+"</div>";
+ h+='<div class="dc"><h3 class="hd">Your data</h3><p class="sub">Everything is saved in this browser only.</p><div class="acts"><button class="act danger" data-act="clearData">Clear my data</button></div></div>';
+ $("dash").innerHTML=h+"</div></div>";prog()}
+function prog(){const a=document.querySelectorAll("#dash [data-k]"),c=[...a].filter(x=>x.checked).length;if(!a.length)return;
+ const pc=Math.round(c*100/a.length);$("pbar").style.width=pc+"%";$("ptxt").textContent=c+" of "+a.length+" steps done ("+pc+"%)"}
+function saveProfile(){const p={field:$("pf-field").value,interest:$("pf-int").value,year:$("pf-year").value,goal:$("pf-goal").value};
+ upd(u=>{if(u.profile&&(u.profile.field!==p.field||u.profile.interest!==p.interest))u.progress={};u.profile=p});
+ $("dash").dataset.edit="";renderDash();toast("Profile saved")}
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset&&t.dataset.k){upd(u=>{u.progress[t.dataset.k]=t.checked});prog()}
+ if(t.id==="pf-field")$("pf-int").innerHTML=opt(Object.keys(D[t.value]))});
+
+let st={},handler=null,skipEl=null,hist=[],libs={},proxyOk=false;
+const aiOn=()=>proxyOk||!!LS.get("elv_key","");
+const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+function add(who,html){const d=document.createElement("div");d.className="msg "+who;d.innerHTML=html;$("msgs").appendChild(d);$("msgs").scrollTop=$("msgs").scrollHeight;return d}
+const bot=h=>add("bot",h),user=t=>add("user",esc(t).replace(/\n/g,"<br>"));
+function choices(list,cb){const w=document.createElement("div");w.className="opts";list.forEach(o=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>{w.remove();user(o);cb(o)};w.appendChild(b)});$("msgs").appendChild(w);$("msgs").scrollTop=$("msgs").scrollHeight;return w}
+function ask(ph,cb,skip){handler=cb;$("inp").placeholder=ph;$("inp").focus();if(skip)skipEl=choices(["Skip"],()=>{const h=handler;handler=null;skipEl=null;$("inp").placeholder="Type your message...";h("")})}
+function actions(list){const w=document.createElement("div");w.className="acts";list.forEach(([t,f])=>{const b=document.createElement("button");b.className="act";b.textContent=t;b.onclick=f;w.appendChild(b)});return w}
+function badge(){$("mode").textContent=aiOn()?"AI mode on":"Basic mode"}
+
+function openChat(mode){$("ov").classList.add("on");document.body.style.overflow="hidden";
+ $("msgs").innerHTML="";handler=null;skipEl=null;hist=[];mock.skip=false;st=cur().profile?{...cur().profile}:{};badge();
+ bot("Hi! I'm Avenza, your career assistant. "+(aiOn()?"AI mode is on, so ask me anything: careers, studies, coding or general doubts.":"Ask me about skills, resumes, internships or interviews, or tap an option below."));
+ if(mode==="guide")guide();else if(mode==="resume")resumeMenu();else if(mode==="internship")internship();else if(mode==="mock")mock()}
+function closeChat(){$("ov").classList.remove("on");document.body.style.overflow=""}
+function ensureChat(){if(!$("ov").classList.contains("on"))openChat()}
+
+/* AI */
+const GEMINI_MODELS=["gemini-3.5-flash-lite","gemini-3.5-flash"]; // model names change often: check Google AI Studio
+async function aiCall(msgs,system){
+ if(proxyOk){const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:msgs,system})});if(!r.ok)throw new Error("API "+r.status);return(await r.json()).text}
+ const body=JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:msgs.map(m=>({role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]})),generationConfig:{maxOutputTokens:2048}});
+ let last="";
+ for(const m of GEMINI_MODELS){
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":LS.get("elv_key","")},body});
+  if(r.ok){const j=await r.json();const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join("");if(t)return t;last="empty";continue}
+  last="API "+r.status;if([400,401,403,429].includes(r.status))break}
+ throw new Error(last)}
+function sys(){const u=cur(),p=u.profile?"The student is "+"a student"+", field: "+u.profile.field+", interest: "+u.profile.interest+", year: "+u.profile.year+", goal: "+u.profile.goal+".":"";
+ return "You are Avenza, a friendly assistant for students. You are especially strong at career guidance, skills, resumes, internships and interviews, but you also answer questions on any topic: studies, coding, general knowledge, writing, maths, and everyday doubts. Give clear, concise answers (under 200 words unless the user asks for more). Reply in the language the user writes in (English, Hindi or Hinglish). Do not invent links or facts, and say when you are unsure. Use the student profile only when it is relevant. "+p}
+function setKey(){const k=prompt("Paste your Gemini API key (from Google AI Studio) to turn on AI mode. It is saved only in this browser. Leave empty to turn AI mode off.",LS.get("elv_key",""));
+ if(k===null)return;if(k.trim())LS.set("elv_key",k.trim());else LS.del("elv_key");badge();toast(aiOn()?"AI mode on":"AI mode off")}
+
+/* conversation */
+function converse(v){document.querySelectorAll("#msgs .opts").forEach(x=>x.remove());user(v);
+ if(!aiOn())return local(v);
+ hist.push({role:"user",content:v});const th=bot("Thinking...");
+ aiCall(hist.slice(-12),sys()).then(t=>{th.remove();hist.push({role:"assistant",content:t});bot(md(t))}).catch(()=>{th.remove();hist.pop();bot("The AI did not respond (check your API key and internet). Here is a basic answer instead.");local(v)})}
+function local(v){const t=v.toLowerCase();
+ if(/^(hi|hello|hey|namaste)\b/.test(t))return bot("Hello! What would you like to work on: your career plan, resume, internships or interview practice?");
+ if(/thank/.test(t))return bot("You're welcome! Anything else I can help with?");
+ if(/resume|\bcv\b/.test(t))return resumeMenu();
+ if(/interview/.test(t))return mock();
+ if(/internship/.test(t))return internship();
+ if(/soft skill|communication|teamwork/.test(t))return bot("<b>Soft skills to build</b>"+SOFT.map(s=>'<div class="lv"><b>'+s[0]+"</b>"+s[1]+"</div>").join(""));
+ const m=KW.find(k=>k[0].test(t));
+ if(m){st.field=m[1];st.interest=m[2];st.year=st.year||"3rd year";st.goal=st.goal||"Get an internship";return result(false)}
+ if(/resource|course|free|link|youtube|learn/.test(t))return st.interest?resources():guide();
+ if(/roadmap|skill|path|career|what should i/.test(t))return guide();
+ if(/project/.test(t))return st.interest?bot("<b>Project ideas</b><ul>"+D[st.field][st.interest].proj.map(p=>"<li>"+p+"</li>").join("")+"</ul>"):guide();
+ bot("In basic mode I can help with careers: your plan, skill roadmap, free learning links, resume, internships and mock interviews. Try telling me an interest like 'web development' or 'marketing'.<br><br>For answers on any other topic (studies, coding, general questions), turn on AI mode with the <b>AI key</b> button at the top.")}
+function quick(q){
+ if(q==="Plan my career")guide();else if(q==="Check my resume")checkResume();else if(q==="Create a resume")buildResume();else if(q==="Interview practice")mock();else st.interest?resources():guide()}
+
+/* career guidance */
+function guide(){
+ if(st.field&&st.interest&&st.year&&st.goal){bot("Using your saved profile ("+esc(st.interest)+", "+esc(st.year)+").");return result(false)}
+ bot("Which field are you in?");
+ choices(Object.keys(D),f=>{st.field=f;bot("Which year are you in?");
+  choices(["1st year","2nd year","3rd year","Final year","Graduate"],y=>{st.year=y;bot("What interests you most?");
+   choices(Object.keys(D[f]),t=>{st.interest=t;bot("What is your main goal right now?");
+    choices(["Get a job","Get an internship","Higher studies"],g=>{st.goal=g;result(true)})})})})}
+function result(save){
+ const d=D[st.field][st.interest];
+ bot("<b>Careers that fit you</b><ul>"+d.roles.map(r=>"<li>"+r+"</li>").join("")+"</ul>");
+ bot("<b>Skill roadmap with free tutorials</b>"+roadmapHTML(d));
+ bot("<b>Free learning resources</b><br>"+resLinks(d)+"<br><small>These open the official learning sites.</small>");
+ bot("<b>Soft skills to build</b>"+SOFT.map(s=>'<div class="lv"><b>'+s[0]+"</b>"+s[1]+"</div>").join(""));
+ bot("<b>Project ideas</b><ul>"+d.proj.map(p=>"<li>"+p+"</li>").join("")+"</ul><b>Internship plan</b><br>"+planText(st));
+ if(save&&!cur().profile){upd(x=>{x.profile={field:st.field,interest:st.interest,year:st.year,goal:st.goal}});toast("Profile saved to your dashboard")}
+ const m=bot("Track these steps on your dashboard.");m.appendChild(actions([["Open dashboard",()=>{closeChat();go("dash")}]]));
+ bot("What would you like to do next?");
+ choices(["Check my resume","Create a resume","Interview practice"],c=>quick(c))}
+function resources(){const d=D[st.field][st.interest];bot("<b>Free learning resources for "+esc(st.interest)+"</b><br>"+resLinks(d)+"<br><small>These open the official learning sites.</small>")}
+function internship(){
+ if(!st.interest)return guide();
+ bot("<b>Internship prep</b><br>"+planText(st)+'<ul>'+INT.map(x=>"<li>"+x+"</li>").join("")+"</ul>Where to apply:<br>"+platforms);
+ choices(["Interview practice","Check my resume"],c=>quick(c))}
+
+/* interview practice */
+function mock(){
+ if(!st.interest&&!mock.skip){bot("Want role-specific questions? Pick your field.");
+  choices([...Object.keys(D),"General only"],f=>{if(f==="General only"){mock.skip=true;return mock()}
+   st.field=f;bot("Pick your interest.");choices(Object.keys(D[f]),t=>{st.interest=t;mock()})});return}
+ const rq=st.interest&&IQR[st.interest],tech=rq&&Math.random()<0.7,pool=tech?rq:IQ,q=pool[Math.floor(Math.random()*pool.length)];
+ bot((tech?"<small>"+esc(st.interest)+" question</small><br>":"")+"Let's practise. <b>"+esc(q)+"</b><br>Type your answer below.");
+ ask("Your answer...",a=>{
+  if(aiOn()){const th=bot("Reviewing your answer...");
+   aiCall([{role:"user",content:"Interview question"+(st.interest?" for a "+st.interest+" role":"")+": "+q+"\nMy answer: "+a+"\nGive 3 short feedback bullets and one improved sample sentence."}],"You are a kind interview coach for students. Be concise.").then(t=>{th.remove();bot(md(t));again()}).catch(()=>{th.remove();localFb(a);again()})}
+  else{localFb(a);again()}})}
+function localFb(a){const w=a.trim().split(/\s+/).length,f=[];
+ f.push(w<25?"Your answer is short. Aim for 4 to 6 sentences with a real example.":"Good length. Keep it focused.");
+ f.push(/\d/.test(a)?"Nice, you used numbers or specifics.":"Add one number or result to show impact.");
+ f.push("Use the STAR format: Situation, Task, Action, Result.");
+ bot("<b>Feedback</b><ul>"+f.map(x=>"<li>"+x+"</li>").join("")+"</ul>")}
+function again(){choices(["Another question","Done"],c=>{if(c==="Another question")mock();else bot("Great practice! Come back anytime.")})}
+
+/* resume check and upload */
+function resumeMenu(){bot("Do you already have a resume?");choices(["Yes, check it","No, help me create one"],c=>c[0]==="Y"?checkResume():buildResume())}
+function checkResume(){bot("Upload your resume (PDF, DOCX or TXT) or paste the text.");
+ choices(["Upload file","Paste text"],c=>{if(c==="Upload file")$("file").click();else{bot("Paste your resume text below.");ask("Paste your resume here...",processResume)}})}
+function loadScript(src){return libs[src]||(libs[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error("load"));document.head.appendChild(s)}))}
+async function extract(f){const n=f.name.toLowerCase();
+ if(/\.(txt|md)$/.test(n))return f.text();
+ if(n.endsWith(".docx")){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");return(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+ if(n.endsWith(".pdf")){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t="";
+  for(let i=1;i<=pdf.numPages;i++){const c=await(await pdf.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join(" ")+"\n"}return t}
+ throw new Error("type")}
+async function handleFile(f){ensureChat();user("Uploaded: "+f.name);const th=bot("Reading your resume...");
+ try{const t=await extract(f);th.remove();
+  if(t.trim().length<80)return bot("I could not read enough text. It may be a scanned PDF. Please upload a text-based file or paste the text.");
+  processResume(t)}
+ catch(e){th.remove();bot(e.message==="type"?"Please upload a PDF, DOCX or TXT file.":"I could not read that file (it needs internet for PDF and DOCX reading). You can paste the text instead.")}}
+function analyze(t){
+ const L2=t.toLowerCase(),good=[],fix=[],kwd=st.interest&&D[st.field]?D[st.field][st.interest].kw:null;
+ const chk=(c,g,f)=>(c?good:fix).push(c?g:f);
+ chk(/\S+@\S+\.\S+/.test(t),"Email is present","Add a professional email address");
+ chk(/\+?\d[\d\s-]{8,}\d/.test(t),"Phone number is present","Add your phone number");
+ chk(/linkedin|github/.test(L2),"LinkedIn or GitHub link included","Add your LinkedIn and GitHub links");
+ [["education","Education"],["skill","Skills"],["project","Projects"],["intern|experience","Experience or internships"],["certif|course","Certifications or courses"]].forEach(([r,n])=>chk(new RegExp(r).test(L2),n+" section found","Add a "+n+" section"));
+ chk(/\d+\s?%|\b\d{2,}\+?\b/.test(t),"You use numbers to show impact","Add numbers to show impact, like 'improved load time by 30%'");
+ const vb=(L2.match(/\b(built|developed|designed|created|led|analy[sz]ed|implemented|improved|managed|launched|organi[sz]ed|automated)\b/g)||[]).length;
+ chk(vb>=3,"Good use of action verbs","Start bullet points with action verbs like built, designed, led");
+ const w=t.trim().split(/\s+/).length;
+ if(w<150)fix.push("Your resume looks short. Add project details and more skills.");else if(w>650)fix.push("Keep it to one page. Remove less important details.");else good.push("Length looks right for a fresher");
+ if(kwd){const miss=kwd.filter(k=>!L2.includes(k.toLowerCase()));if(miss.length)fix.push("Keywords for "+st.interest+" that are missing: "+miss.join(", ")+". Add only the ones you really know.");else good.push("Good keyword match for "+st.interest)}
+ return{good,fix,words:w,date:Date.now()}}
+function processResume(t){const r=analyze(t);upd(u=>{u.resume=u.resume||{};u.resume.analysis=r});
+ ensureChat();bot(analysisHTML(r));
+ if($("dash").style.display==="block")renderDash();
+ if(aiOn()){const th=bot("Getting detailed AI feedback...");
+  aiCall([{role:"user",content:"Review this student resume"+(st.interest?" for a "+st.interest+" role":"")+". Give the 5 most important improvements and a stronger rewrite of one weak bullet.\n\n"+t.slice(0,6000)}],sys()).then(x=>{th.remove();bot(md(x))}).catch(()=>th.remove())}
+ choices(["Create a resume","Interview practice","Done"],c=>{if(c==="Done")bot("Good luck! Come back after you update it.");else quick(c)})}
+
+/* resume builder */
+function buildResume(){
+ const R={proj:[],name:"",email:""};
+ const S=[["name","What is your full name?"],["email","Your email address?"],["phone","Your phone number?"],["links","Add your LinkedIn or GitHub link."],["edu","Education: college, degree and branch, year, CGPA. Example: ABC Institute of Technology, B.Tech CSE, 2027, 8.2 CGPA"],["skills","List your skills, separated by commas."],["proj","Add a project: title, what you built, tools used. Example: Expense Tracker, a web app to track spending, built with React and Firebase"],["exp","Any internship or experience? Write role, company and what you did."],["cert","Certifications or courses? Separate them with commas."],["ach","Achievements or positions of responsibility?"]];
+ const opt2=["links","exp","cert","ach","proj"];
+ bot("Let's build your resume step by step. It takes about 3 minutes.");
+ let i=0;
+ const next=()=>{if(i>=S.length)return done();const[k,q]=S[i];bot(q);
+  ask("Type here...",v=>{
+   if(k==="proj"){if(v)R.proj.push(v);if(v){bot("Add another project?");choices(["Add another project","Continue"],c=>{if(c==="Continue"){i++;next()}else next()});return}}
+   else R[k]=v;i++;next()},opt2.includes(k))};
+ const done=()=>{const list=s=>s?s.split(",").map(x=>x.trim()).filter(Boolean):[];
+  let h='<div class="resume"><h3>'+esc(R.name)+"</h3><p>"+[R.email,R.phone,R.links].filter(Boolean).map(esc).join(" | ")+"</p>",t=R.name+"\n"+[R.email,R.phone,R.links].filter(Boolean).join(" | ")+"\n";
+  const sec=(title,items,bul)=>{if(!items.length)return;h+="<h4>"+title+"</h4>"+items.map(x=>"<p>"+(bul?"- ":"")+esc(x)+"</p>").join("");t+="\n"+title.toUpperCase()+"\n"+items.map(x=>(bul?"- ":"")+x).join("\n")+"\n"};
+  sec("Education",R.edu?[R.edu]:[],0);sec("Skills",list(R.skills).length?[list(R.skills).join(", ")]:[],0);sec("Projects",R.proj,1);sec("Experience",R.exp?[R.exp]:[],1);sec("Certifications",list(R.cert),1);sec("Achievements",R.ach?[R.ach]:[],1);
+  h+="</div>";window.lastResume={html:h,text:t};
+  upd(x=>{x.resume=x.resume||{};x.resume.built={html:h,text:t,date:Date.now()}});
+  const m=bot("Here is your resume:"+h);
+  m.appendChild(actions([["Print or save as PDF",()=>printR(h)],["Copy text",()=>copyR(t)]]));
+  let tip="Tip: start each point with a verb and add numbers, like 'built an app used by 50 students'.";
+  if(R.proj.length<2&&st.interest)tip+=" You have "+R.proj.length+" project"+(R.proj.length===1?"":"s")+". Try adding one of these: "+D[st.field][st.interest].proj.join(", ")+".";
+  bot(tip);toast("Resume saved to your dashboard");if($("dash").style.display==="block")renderDash()};
+ next()}
+function printR(h){$("printArea").innerHTML=h;window.print()}
+function copyR(t){navigator.clipboard.writeText(t).then(()=>toast("Copied"),()=>toast("Could not copy"))}
+
+/* events */
+function send(){const v=$("inp").value.trim();if(!v)return;$("inp").value="";$("inp").style.height="auto";
+ if(handler){if(skipEl){skipEl.remove();skipEl=null}const h=handler;handler=null;$("inp").placeholder="Type your message...";user(v);h(v)}else converse(v)}
+function act(a){({
+ chat:()=>openChat(),
+ editProfile:()=>{$("dash").dataset.edit="1";renderDash()},saveProfile,
+ upload:()=>{$("file").click()},check:()=>{openChat();checkResume()},build:()=>{openChat();buildResume()},mock:()=>openChat("mock"),
+ print:()=>{const r=cur().resume.built;printR(r.html)},copyR:()=>copyR(cur().resume.built.text),clearData:()=>{if(!confirm("Clear your saved profile, progress and resume?"))return;upd(u=>{u.profile=null;u.progress={};u.resume={}});renderDash();toast("Data cleared")}
+})[a]()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-act],[data-go]");if(!t)return;e.preventDefault();
+ if(t.dataset.go==="about"){go("landing");setTimeout(()=>{$("about").scrollIntoView({behavior:"smooth"})},50)}
+ else if(t.dataset.go)go(t.dataset.go);else act(t.dataset.act)});
+$("send").onclick=send;
+$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("inp").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,140)+"px"});
+$("close").onclick=closeChat;$("keyBtn").onclick=setKey;$("attach").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)handleFile(f)};
+document.querySelectorAll("#quick button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#msgs .opts").forEach(x=>x.remove());user(b.textContent);quick(b.textContent)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeChat()});
+const hook=(sel,fn)=>document.querySelectorAll(sel).forEach(a=>a.addEventListener("click",e=>{e.preventDefault();fn()}));
+hook('a[href="#start"]',()=>go("dash"));
+hook('a[href="#guidance"]',()=>goDash("d-profile"));
+hook('a[href="#roadmap"]',()=>goDash("d-roadmap"));
+hook('a[href="#resume"]',()=>goDash("d-resume"));
+hook('a[href="#internship"]',()=>goDash("d-intern"));
+if(/^https?:/.test(location.protocol))fetch("/api/chat").then(r=>r.json()).then(j=>{proxyOk=!!j.ai;badge();if(proxyOk)$("keyBtn").style.display="none"}).catch(()=>{});
+renderNav();go("landing");
+
+
+</script>
+</body>
+</html>
